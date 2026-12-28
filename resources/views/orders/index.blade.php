@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -169,12 +168,27 @@
             color: #159447;
         }
 
+        .order-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
         .view-btn {
             background: #172554;
             color: white;
             text-decoration: none;
             padding: 11px 20px;
             border-radius: 6px;
+        }
+
+        .estimate-btn {
+            background: #16a34a;
+            color: white;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 6px;
+            font-weight: bold;
         }
 
         .empty {
@@ -213,6 +227,11 @@
             .page-title h1 { font-size: 24px; }
             .order-card { padding: 16px; }
             .filter-form { grid-template-columns: 1fr; }
+            .order-actions { width: 100%; }
+            .order-actions a {
+                flex: 1;
+                text-align: center;
+            }
         }
     </style>
 </head>
@@ -232,7 +251,6 @@
     </div>
 
     <!-- Search and Filters -->
-
     <div class="filter-card">
 
         <form method="GET" action="{{ route('orders.index') }}" class="filter-form">
@@ -278,7 +296,6 @@
             <a href="{{ route('orders.index') }}" class="reset-btn">Reset</a>
 
         </form>
-
     </div>
 
     @forelse($orders as $order)
@@ -319,9 +336,18 @@
                     </div>
                 </div>
 
-                <a href="{{ route('orders.show', $order->id) }}" class="view-btn">
-                    VIEW DETAILS →
-                </a>
+                <div class="order-actions">
+
+                    <a href="{{ route('orders.show', $order->id) }}" class="view-btn">
+                        VIEW DETAILS →
+                    </a>
+
+                    <a href="{{ route('customer.orders.estimate', $order->id) }}"
+                       class="estimate-btn">
+                        DOWNLOAD ESTIMATE PDF
+                    </a>
+
+                </div>
 
             </div>
 

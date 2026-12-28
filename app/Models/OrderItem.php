@@ -14,6 +14,7 @@ class OrderItem extends Model
         'product_name_snapshot',
         'quantity',
         'unit_price',
+        'purchase_price_snapshot',
         'discount_amount',
         'hsn_code',
         'gst_rate',
@@ -24,6 +25,7 @@ class OrderItem extends Model
     protected $casts = [
         'quantity' => 'integer',
         'unit_price' => 'decimal:2',
+        'purchase_price_snapshot' => 'decimal:2',
         'discount_amount' => 'decimal:2',
         'gst_rate' => 'decimal:2',
         'tax_amount' => 'decimal:2',

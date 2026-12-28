@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -59,5 +58,3 @@ return new class extends Migration
         );
     }
 };
-cd C:\Users\Admin\Downloads\vetri-enterprises
-Copy-Item database\database.sqlite database\database_backup_before_price_type.sqlite

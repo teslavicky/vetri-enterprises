@@ -121,6 +121,17 @@
                value="{{ old('slug') }}"
                placeholder="Optional">
 
+        <label>HSN Code</label>
+        <input type="text"
+               name="hsn_code"
+               value="{{ old('hsn_code') }}"
+               placeholder="Example: 940510"
+               inputmode="numeric"
+               pattern="[0-9]{4}|[0-9]{6}|[0-9]{8}"
+               maxlength="8">
+
+        <small>Enter 4, 6 or 8 digit HSN Code.</small>
+
         <label>GST Rate (%) *</label>
         <input type="number"
                name="gst_rate"
@@ -132,11 +143,11 @@
 
         <label>Product Unit *</label>
         <select name="unit" required>
-            <option value="piece">Piece</option>
-            <option value="box">Box</option>
-            <option value="meter">Meter</option>
-            <option value="set">Set</option>
-            <option value="kg">Kg</option>
+            <option value="piece" {{ old('unit', 'piece') == 'piece' ? 'selected' : '' }}>Piece</option>
+            <option value="box" {{ old('unit') == 'box' ? 'selected' : '' }}>Box</option>
+            <option value="meter" {{ old('unit') == 'meter' ? 'selected' : '' }}>Meter</option>
+            <option value="set" {{ old('unit') == 'set' ? 'selected' : '' }}>Set</option>
+            <option value="kg" {{ old('unit') == 'kg' ? 'selected' : '' }}>Kg</option>
         </select>
 
         <label>Product Image</label>
@@ -144,7 +155,7 @@
                name="product_image"
                accept=".jpg,.jpeg,.png,.webp">
 
-        <small>Allowed: JPG, JPEG, PNG, WEBP. Maximum size: 5 MB.</small>
+        <small>Allowed: JPG, JPEG, PNG, WEBP. Maximum size: 2 MB.</small>
 
         <br>
 

@@ -69,6 +69,10 @@
             color: red;
             font-size: 13px;
         }
+
+        small {
+            color: #666;
+        }
     </style>
 </head>
 
@@ -121,6 +125,17 @@
         <input type="text" name="slug"
                value="{{ old('slug', $product->slug) }}">
 
+        <label>HSN Code</label>
+        <input type="text"
+               name="hsn_code"
+               value="{{ old('hsn_code', $product->hsn_code) }}"
+               placeholder="Example: 940510"
+               inputmode="numeric"
+               pattern="[0-9]{4}|[0-9]{6}|[0-9]{8}"
+               maxlength="8">
+
+        <small>Enter 4, 6 or 8 digit HSN Code.</small>
+
         <label>GST Rate (%)</label>
         <input type="number" name="gst_rate"
                value="{{ old('gst_rate', $product->gst_rate) }}"
@@ -151,6 +166,8 @@
         <label>Upload New Image (Optional)</label>
         <input type="file" name="product_image"
                accept=".jpg,.jpeg,.png,.webp">
+
+        <small>Allowed: JPG, JPEG, PNG, WEBP. Maximum size: 2 MB.</small>
 
         <button type="submit" class="save-btn">
             UPDATE PRODUCT

@@ -40,9 +40,12 @@ class ProductController extends Controller
             'name' => 'required|string|max:255',
             'sku' => 'required|string|max:100|unique:products,sku',
             'slug' => 'nullable|string|max:255|unique:products,slug',
+            'hsn_code' => ['nullable', 'regex:/^[0-9]{4}([0-9]{2}){0,2}$/'],
             'gst_rate' => 'required|numeric|min:0|max:100',
             'unit' => 'required|string|max:50',
             'product_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+        ], [
+            'hsn_code.regex' => 'HSN Code must contain 4, 6 or 8 digits.',
         ]);
 
         $validated['slug'] = $validated['slug'] ?: Str::slug($validated['name']);
@@ -89,9 +92,12 @@ class ProductController extends Controller
             'name' => 'required|string|max:255',
             'sku' => 'required|string|max:100|unique:products,sku,' . $product->id,
             'slug' => 'nullable|string|max:255|unique:products,slug,' . $product->id,
+            'hsn_code' => ['nullable', 'regex:/^[0-9]{4}([0-9]{2}){0,2}$/'],
             'gst_rate' => 'required|numeric|min:0|max:100',
             'unit' => 'required|string|max:50',
             'product_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+        ], [
+            'hsn_code.regex' => 'HSN Code must contain 4, 6 or 8 digits.',
         ]);
 
         $validated['slug'] = $validated['slug'] ?: Str::slug($validated['name']);

@@ -79,7 +79,7 @@ class CheckoutController extends Controller
                         );
                     }
 
-                    // Get the latest applicable retail price
+                    // Get latest applicable retail price
                     $price = ProductPrice::where('product_id', $product->id)
                         ->where('price_type', 'retail')
                         ->where('is_active', true)
@@ -96,6 +96,20 @@ class CheckoutController extends Controller
                             'Retail price unavailable for ' . $product->name
                         );
                     }
+
+                    // Get latest received purchase price (GST exclusive)
+                    $purchasePrice = DB::table('purchase_items')
+                        ->join(
+                            'purchases',
+                            'purchase_items.purchase_id',
+                            '=',
+                            'purchases.id'
+                        )
+                        ->where('purchase_items.product_id', $product->id)
+                        ->where('purchases.status', 'received')
+                        ->orderByDesc('purchases.purchase_date')
+                        ->orderByDesc('purchases.id')
+                        ->value('purchase_items.purchase_price');
 
                     // Check and reserve available stock
                     Inventory::firstOrCreate(
@@ -154,6 +168,9 @@ class CheckoutController extends Controller
                         'product' => $product,
                         'quantity' => $quantity,
                         'price' => (float) $price,
+                        'purchase_price' => $purchasePrice !== null
+                            ? (float) $purchasePrice
+                            : null,
                         'gst_rate' => $gstRate,
                         'taxable_amount' => $taxableAmount,
                         'tax_amount' => $taxAmount,
@@ -214,6 +231,7 @@ class CheckoutController extends Controller
                         'product_name_snapshot' => $product->name,
                         'quantity' => $item['quantity'],
                         'unit_price' => $item['price'],
+                        'purchase_price_snapshot' => $item['purchase_price'],
                         'discount_amount' => 0,
                         'hsn_code' => $product->hsn_code,
                         'gst_rate' => $item['gst_rate'],

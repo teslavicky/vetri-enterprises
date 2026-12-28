@@ -23,6 +23,8 @@ use App\Http\Controllers\Admin\SupplierController;
 use App\Http\Controllers\Admin\PurchaseController;
 use App\Http\Controllers\Admin\PurchaseReturnController;
 use App\Http\Controllers\Admin\InvoiceDocumentController;
+use App\Http\Controllers\Admin\ExpenseController;
+use App\Http\Controllers\Admin\ReportController;
 
 // WEBSITE HOME
 Route::get('/', function () {
@@ -56,10 +58,17 @@ Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
 
-// CUSTOMER MY ORDERS
+// CUSTOMER MY ORDERS + ESTIMATE PDF
 Route::middleware('auth')->group(function () {
-    Route::get('/my-orders', [OrderController::class, 'index'])->name('orders.index');
-    Route::get('/my-orders/{order}', [OrderController::class, 'show'])->name('orders.show');
+
+    Route::get('/my-orders', [OrderController::class, 'index'])
+        ->name('orders.index');
+
+    Route::get('/my-orders/{order}', [OrderController::class, 'show'])
+        ->name('orders.show');
+
+    Route::get('/my-orders/{order}/estimate', [OrderController::class, 'estimate'])
+        ->name('customer.orders.estimate');
 });
 
 // CUSTOMER INVOICE DOCUMENTS
@@ -97,7 +106,6 @@ Route::middleware('auth')->group(function () {
         );
 
     })->name('customer.invoices.download');
-
 });
 
 // CUSTOMER WISHLIST
@@ -127,6 +135,10 @@ Route::middleware(['auth', 'admin'])
         // ORDER MANAGEMENT
         Route::get('/orders', [AdminOrderController::class, 'index'])
             ->name('orders.index');
+
+        // ADMIN ESTIMATE PDF DOWNLOAD
+        Route::get('/orders/{order}/estimate', [AdminOrderController::class, 'estimate'])
+            ->name('orders.estimate');
 
         Route::get('/orders/{order}', [AdminOrderController::class, 'show'])
             ->name('orders.show');
@@ -207,6 +219,17 @@ Route::middleware(['auth', 'admin'])
 
         Route::get('/purchase-returns/{purchaseReturn}', [PurchaseReturnController::class, 'show'])
             ->name('purchase-returns.show');
+
+        // EXPENSE MANAGEMENT
+        Route::resource('expenses', ExpenseController::class)
+            ->except(['show']);
+
+        // GROSS PROFIT REPORT
+        Route::get('/reports/gross-profit', [ReportController::class, 'grossProfit'])
+            ->name('reports.gross-profit');
+
+            Route::get('/reports/gross-profit/export', [ReportController::class, 'exportGrossProfit'])
+           ->name('reports.gross-profit.export');
 
         // INVOICE DOCUMENT MANAGEMENT
         Route::get('/invoice-documents', [InvoiceDocumentController::class, 'index'])

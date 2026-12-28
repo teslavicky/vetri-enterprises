@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\Inventory;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -26,6 +27,29 @@ class OrderController extends Controller
         $order->load('user', 'items.product');
 
         return view('admin.orders.show', compact('order'));
+    }
+
+    // Download Estimate PDF
+    public function estimate(Order $order)
+    {
+        $order->load('items');
+
+        $estimateNumber = 'EST-' . $order->order_number;
+        $estimateDate = $order->created_at;
+        $validUntil = $estimateDate->copy()->addDays(7);
+
+        $pdf = Pdf::loadView('admin.orders.estimate', compact(
+            'order',
+            'estimateNumber',
+            'estimateDate',
+            'validUntil'
+        ));
+
+        $pdf->setPaper('a4', 'portrait');
+
+        return $pdf->download(
+            'Estimate-' . $order->order_number . '.pdf'
+        );
     }
 
     public function confirmPayment(Order $order): RedirectResponse

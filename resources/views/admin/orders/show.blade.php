@@ -1,4 +1,3 @@
-
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
@@ -85,6 +84,7 @@
                     <p>Subtotal: ₹{{ number_format($order->subtotal, 2) }}</p>
                     <p>GST: ₹{{ number_format($order->tax_total, 2) }}</p>
                     <p>Shipping: ₹{{ number_format($order->shipping_total, 2) }}</p>
+
                     <p class="text-xl font-bold">
                         Grand Total: ₹{{ number_format($order->grand_total, 2) }}
                     </p>
@@ -185,10 +185,30 @@
 
                 @endif
 
+                <!-- HIGHLIGHTED BACK TO ORDERS BUTTON -->
+
                 <div class="mt-6">
                     <a href="{{ route('admin.orders.index') }}"
-                       style="color:#2563eb;text-decoration:underline;">
-                        Back to Orders
+                       style="
+                           display:inline-flex;
+                           align-items:center;
+                           justify-content:center;
+                           gap:10px;
+                           background:#2563eb;
+                           color:#ffffff;
+                           font-weight:700;
+                           padding:12px 24px;
+                           border-radius:8px;
+                           text-decoration:none;
+                           box-shadow:0 3px 6px rgba(0,0,0,0.15);
+                           transition:all 0.2s ease;
+                       "
+                       onmouseover="this.style.background='#1d4ed8';this.style.transform='translateY(-2px)'"
+                       onmouseout="this.style.background='#2563eb';this.style.transform='translateY(0)'">
+
+                        <span style="font-size:20px;">←</span>
+                        <span>Back to Orders</span>
+
                     </a>
                 </div>
 
